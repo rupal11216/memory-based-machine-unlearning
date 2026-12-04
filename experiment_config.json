@@ -1,0 +1,155 @@
+{
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "forget_class": 2,
+  "retain_classes": [
+    0,
+    1
+  ],
+  "class_names": [
+    "Low",
+    "Medium",
+    "High"
+  ],
+  "architecture": "8 -> 64 ReLU -> 32 ReLU -> 3; dropout 0.1",
+  "training_hyperparameters": {
+    "epochs": 150,
+    "batch": 128,
+    "lr": 0.001,
+    "wd": 0.01,
+    "patience": 12,
+    "dropout": 0.1
+  },
+  "mbu": {
+    "batch": 64,
+    "lambda_forget": 1.0,
+    "lambda_retain": 1.0,
+    "gradient_clip": 1.0,
+    "weight_decay": 0.0,
+    "selected_validation_hyperparameters": {
+      "lr": 0.0002,
+      "epochs": 10,
+      "lam_m": 0.5
+    },
+    "grid": [
+      [
+        5e-05,
+        10,
+        0.5
+      ],
+      [
+        5e-05,
+        10,
+        2.0
+      ],
+      [
+        0.0002,
+        10,
+        0.5
+      ],
+      [
+        0.0002,
+        10,
+        2.0
+      ]
+    ],
+    "retain_drop_tolerance": 0.02
+  },
+  "data": {
+    "n_rows": 7550,
+    "date_min": "1996-08-16",
+    "date_max": "2026-12-01",
+    "columns": [
+      "date",
+      "open",
+      "high",
+      "low",
+      "close",
+      "volume"
+    ],
+    "split_rows": {
+      "train": [
+        0,
+        5285
+      ],
+      "val": [
+        5285,
+        6417
+      ],
+      "test": [
+        6417,
+        7550
+      ]
+    },
+    "split_dates": {
+      "train": [
+        "1996-08-16",
+        "2017-11-29"
+      ],
+      "val": [
+        "2017-11-30",
+        "2022-05-26"
+      ],
+      "test": [
+        "2022-05-27",
+        "2026-12-01"
+      ]
+    },
+    "n_samples": {
+      "train": 5185,
+      "val": 1127,
+      "test": 1128
+    },
+    "class_counts": {
+      "train": [
+        1728,
+        1728,
+        1729
+      ],
+      "val": [
+        424,
+        336,
+        367
+      ],
+      "test": [
+        312,
+        365,
+        451
+      ]
+    },
+    "thresholds_rv": [
+      0.03378951470313387,
+      0.04975964064287584
+    ],
+    "gaps_gt_7d": [
+      "1996-11-18",
+      "2001-04-02",
+      "2002-03-18"
+    ],
+    "samples_dropped_for_gaps": 75
+  },
+  "features": [
+    "ret_0",
+    "vol_5",
+    "vol_10",
+    "vol_20",
+    "hl_range",
+    "ret_lag1",
+    "ret_lag2",
+    "ret_lag3"
+  ],
+  "future_rv_thresholds": [
+    0.03378951470313387,
+    0.04975964064287584
+  ],
+  "notes": [
+    "NumPy implementation because PyTorch was unavailable in original environment.",
+    "Oracle forget-set MIA is undefined: oracle never trained on forget samples.",
+    "MIA non-members are drawn from validation period; chronological distribution shift remains a limitation. Both raw AUC and direction-invariant attack advantage max(AUC,1-AUC) are reported.",
+    "KLoM_style is custom histogram KL of prediction margins, not canonical per-example KLoM.",
+    "High-volatility class forgetting is a controlled research intervention, not a recommended risk-management action."
+  ]
+}
