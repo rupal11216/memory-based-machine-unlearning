@@ -102,7 +102,13 @@ Thapar Institute of Engineering and Technology, Patiala
 - Sharon Abhishek Lal
 - Harnoor Kaur
 
-  ## Repository Structure
+**Faculty Mentor:** Dr. Suresh Kumar, Assistant Professor, CSED, TIET
+
+## Academic Project
+
+Capstone Project, End-Semester Evaluation, December 2026.
+
+## Repository Structure
 
 ```text
 memory-based-machine-unlearning/
@@ -137,9 +143,3 @@ memory-based-machine-unlearning/
 - [Mathematical Unlearning Notebook](mathematical_unlearning/unlearning_final_code_and_implementation.ipynb)
 - [Financial Unlearning Implementation](financial_unlearning/)
 - [Financial Results and Evaluation](results/financial/)
-
-**Faculty Mentor:** Dr. Suresh Kumar, Assistant Professor, CSED, TIET
-
-## Academic Project
-
-Capstone Project, End-Semester Evaluation, December 2026.
